@@ -1,0 +1,51 @@
+{
+  "workload": {
+    "rows": 2000000,
+    "num_partitions": 4,
+    "shuffle_partitions": 4,
+    "runs_per_config": 5,
+    "warmup_runs": 1
+  },
+  "system": {
+    "cpu_logical_cores": 8,
+    "ram_gb": 16.0
+  },
+  "configs": [
+    {
+      "master": "local[1]",
+      "default_parallelism": 1,
+      "num_partitions": 4,
+      "shuffle_partitions": 4,
+      "runs_sec": [
+        0.2768,
+        0.2617,
+        0.2425,
+        0.2446,
+        0.234
+      ],
+      "median_sec": 0.2446,
+      "mean_sec": 0.2519,
+      "min_sec": 0.234,
+      "max_sec": 0.2768
+    },
+    {
+      "master": "local[2]",
+      "default_parallelism": 2,
+      "num_partitions": 4,
+      "shuffle_partitions": 4,
+      "runs_sec": [
+        0.1926,
+        0.1767,
+        0.1704,
+        0.1566,
+        0.1611
+      ],
+      "median_sec": 0.1704,
+      "mean_sec": 0.1715,
+      "min_sec": 0.1566,
+      "max_sec": 0.1926
+    }
+  ],
+  "speedup_local2_over_local1": 1.435
+}
+Saved chart: /Users/letuanh/ADM_Labs/reports/lab1/figures/e1_local1_vs_local2.png
