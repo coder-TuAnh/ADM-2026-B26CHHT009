@@ -79,8 +79,8 @@ Thực thi hoàn toàn offline trên máy cá nhân, không sử dụng cloud co
 ## 4. Kết quả thực nghiệm bắt buộc và Minh chứng
 
 ### 4.1. Kết quả Batch Ingestion và Đối soát bắt buộc
-![Hình 2: Kết xuất đầu ra Terminal bước 1 & bước 2 (Schema CSV và Batch Ingestion 10×)](evidence/anh1_batch_schema.png)
-*Hình 2: Kết xuất đầu ra thực tế từ `generate_data.py`, `head -n 4 data/raw/hour.csv` và `lab2_batch.py` (`reports/lab2/evidence/step1_data_stdout.txt`, `lab2_batch_stdout.txt`), thể hiện đủ 17 cột schema và đối soát JSON.*
+![Hình 2: Ảnh chụp màn hình Terminal bước 1 & bước 2 (Schema CSV và Batch Ingestion 10×)](evidence/anh1_batch_schema.png)
+*Hình 2: Ảnh chụp màn hình Terminal thực tế chạy `generate_data.py`, `head -n 4 data/raw/hour.csv` và `lab2_batch.py`, thể hiện đủ 17 cột schema và đối soát JSON (`reports/lab2_batch.json`).*
 
 **Bảng 2: Bảng đối soát các chỉ số bắt buộc của Lab 02**
 
@@ -95,8 +95,8 @@ Thực thi hoàn toàn offline trên máy cá nhân, không sử dụng cloud co
 *Nhận xét (Bảng 2):* Cả 5 chỉ số nghiệm thu bắt buộc đều khớp 100% với kỳ vọng ở lần chạy mặc định (`lab2_batch.json`, `lab2_stream.json`).
 
 ### 4.2. Cây phân vùng Bronze Parquet, Spark SQL và Truy vấn tự chỉnh sửa
-![Hình 3: Kết xuất đầu ra cấu trúc phân vùng lake/bronze và Spark SQL + PartitionFilters](evidence/anh2_bronze_tree_query.png)
-*Hình 3: Cây thư mục phân vùng `yr=0..1/mnth=1..12` trong `lake/bronze/`, dung lượng lưu trữ (`1.3M` vs `5.2M`), bảng `AVG(cnt)` theo `yr, mnth`, dòng `PartitionFilters` và kết quả hai truy vấn tự chỉnh sửa.*
+![Hình 3: Ảnh chụp màn hình Terminal cấu trúc phân vùng lake/bronze và Spark SQL + PartitionFilters](evidence/anh2_bronze_tree_query.png)
+*Hình 3: Ảnh chụp màn hình Terminal cây thư mục phân vùng `yr=0..1/mnth=1..12` trong `lake/bronze/`, dung lượng lưu trữ (`1.3M` vs `5.2M`), bảng `AVG(cnt)` theo `yr, mnth`, dòng `PartitionFilters` và kết quả hai truy vấn tự chỉnh sửa.*
 
 **Bảng 3: Kết quả truy vấn Spark SQL tự chỉnh sửa — Nhóm theo `hr` (top/bottom) và `weathersit`**
 
@@ -128,10 +128,10 @@ FROM bike_bronze GROUP BY weathersit ORDER BY avg_cnt DESC;
 *Nhận xét (Bảng 3 & Hình 4):* Khung giờ cao điểm nhất là **`17h`** (`250.81` lượt/giờ), kế tiếp là `18h`, `7h`, `8h` phản ánh quy luật đi làm/tan tầm được mô phỏng; khi trời quang (`weathersit = 1`), nhu cầu cao hơn 37,2% so với khi có mưa/tuyết nhẹ (`weathersit = 3`).
 
 ### 4.3. Kết quả Streaming File Source và Thư mục Checkpoint
-![Hình 5: Kết xuất đầu ra Structured Streaming (4 file JSON, checkpoint, 120 events)](evidence/anh3_stream_checkpoint.png)
-*Hình 5: Đầu ra chạy `scripts/lab2_stream.py`, gồm 4 micro-batch (`numInputRows = 30` mỗi batch), JSON kết quả `120` sự kiện, 4 tệp trong `stream/inbox/` và cấu trúc `stream/checkpoint/`, `lake/stream_bronze/`.*
+![Hình 5: Ảnh chụp màn hình Terminal Structured Streaming (4 file JSON, checkpoint, 120 events)](evidence/anh3_stream_checkpoint.png)
+*Hình 5: Ảnh chụp màn hình Terminal chạy `scripts/lab2_stream.py`, gồm 4 micro-batch (`numInputRows = 30` mỗi batch), JSON kết quả `120` sự kiện, 4 tệp trong `stream/inbox/` và cấu trúc `stream/checkpoint/`, `lake/stream_bronze/`.*
 
-*Nhận xét (Hình 5):* Micro-batch `#0` tốn `1502 ms` do chi phí khởi tạo codegen/Parquet sink lần đầu, các micro-batch `#1`–`#3` ổn định ở mức `247–269 ms` (`111–121` rows/s). Bốn thư mục `commits/`, `offsets/`, `sources/` và `metadata` trong `stream/checkpoint/` được ghi đầy đủ cho cả 4 batch.
+*Nhận xét (Hình 5):* Trong lần chạy chụp ảnh, micro-batch `#0` tốn `1622 ms` do chi phí khởi tạo codegen/Parquet sink lần đầu, các micro-batch `#1`–`#3` ổn định ở mức `237–254 ms` (`118–127` rows/s, tổng `10.8665 s`); lần chạy khôi phục mặc định lưu tại `reports/lab2_stream.json` đạt `10.6231 s` (`1480 ms`, `249–273 ms`). Bốn thư mục `commits/`, `offsets/`, `sources/` và `metadata` trong `stream/checkpoint/` được ghi đầy đủ cho cả 4 batch.
 
 ---
 
@@ -143,11 +143,11 @@ FROM bike_bronze GROUP BY weathersit ORDER BY avg_cnt DESC;
 
 | Cấu hình thử nghiệm | `maxFilesPerTrigger` | `sleep` giữa 2 file | Số trigger có dữ liệu | Số event theo từng micro-batch (`numInputRows`) | Thời gian chạy (s) |
 | :--- | :---: | :---: | :---: | :--- | :---: |
-| Mặc định (`lab2_stream.json`) | `1` | `2.5 s` | `4` (`batch 0..3`) | `30, 30, 30, 30` | `11.4648` |
+| Mặc định (`lab2_stream.json`) | `1` | `2.5 s` | `4` (`batch 0..3`) | `30, 30, 30, 30` | `10.6231` |
 | Đổi `1 → 2`, giữ `sleep=2.5s` | `2` | `2.5 s` | `4` (`batch 0..3`) | `30, 30, 30, 30` | `10.7262` |
-| Đổi `1 → 2`, phát nhanh `0.2s` | `2` | `0.2 s` | **`3`** (`batch 0..2`) | **`30, 60, 30`** (batch `#1` gom 2 tệp) | `5.3250` |
+| Đổi `1 → 2`, phát nhanh `0.2s` | `2` | `0.2 s` | **`3`** (`batch 0..2`) | **`30, 60, 30`** (batch `#1` gom 2 tệp) | `4.6410` |
 
-*Nhận xét (Bảng 4):* Khi chỉ tăng `maxFilesPerTrigger` từ `1 → 2` nhưng giữ tốc độ phát `2.5 s/tệp` (> chu kỳ trigger `2 s`), mỗi lần Spark thức dậy trong `inbox` mới có tối đa `1` tệp nên vẫn tạo `4` trigger (`30` sự kiện/trigger) — chứng tỏ `maxFilesPerTrigger` là **giới hạn trên (upper cap)** chứ không buộc Spark đợi đủ 2 tệp. Khi rút ngắn `sleep = 0.2 s`, tệp đến dồn kịp trong lúc batch `#0` đang xử lý (`1462 ms`), nên micro-batch `#1` gom đúng `2` tệp (`60` sự kiện) và giảm xuống còn `3` trigger.
+*Nhận xét (Bảng 4):* Khi chỉ tăng `maxFilesPerTrigger` từ `1 → 2` nhưng giữ tốc độ phát `2.5 s/tệp` (> chu kỳ trigger `2 s`), mỗi lần Spark thức dậy trong `inbox` mới có tối đa `1` tệp nên vẫn tạo `4` trigger (`30` sự kiện/trigger) — chứng tỏ `maxFilesPerTrigger` là **giới hạn trên (upper cap)** chứ không buộc Spark đợi đủ 2 tệp. Khi rút ngắn `sleep = 0.2 s`, tệp đến dồn kịp trong lúc batch `#0` đang xử lý (`1471 ms`), nên micro-batch `#1` gom đúng `2` tệp (`60` sự kiện, `240 ms`) và giảm xuống còn `3` trigger (`4.641 s`).
 
 **Bảng 5: Đối chiếu tăng bản sao `scale_demo` từ `10× → 15×` (`lab2_batch.py`)**
 
@@ -158,8 +158,8 @@ FROM bike_bronze GROUP BY weathersit ORDER BY avg_cnt DESC;
 
 *Nhận xét (Bảng 5):* Khi tăng số dòng lên `1.50×` (`175.440 → 263.160`), dung lượng Parquet trên đĩa chỉ tăng `1.44×` (`5.0954 → 7.3238 MB`) do nén Snappy/từ điển trên giá trị lặp. Dữ liệu nhân bản này chỉ chạy trên `local[2]` với ổ đĩa nội bộ nên **không đủ để đánh giá hiệu năng Spark cluster phân tán thực** (vốn chịu chi phối bởi network shuffle, phân tán I/O và độ đa dạng dữ liệu thật).
 
-![Hình 6: Minh chứng thực thi scale_demo 15× và streaming maxFilesPerTrigger=2](evidence/anh4_changes_e1_e2.png)
-*Hình 6: Kết xuất đầu ra thực tế khi chạy `lab2_batch.py --scale 15` (`263.160` dòng) và `lab2_stream.py --max-files-per-trigger 2` ở hai tốc độ phát (`2.5s` và `0.2s`).*
+![Hình 6: Ảnh chụp màn hình Terminal minh chứng scale_demo 15× và maxFilesPerTrigger=2](evidence/anh4_changes_e1_e2.png)
+*Hình 6: Ảnh chụp màn hình Terminal khi chạy `lab2_batch.py --scale 15` (`263.160` dòng, `7.3238 MB`) và `lab2_stream.py --max-files-per-trigger 2 --sleep-sec 0.2` (3 micro-batch: `30, 60, 30`, hoàn tất trong `4.641 s`).*
 
 ### 5.2. Khác biệt giữa Batch vs Streaming và Vai trò của Checkpoint
 **1) Hai (và ba) khác biệt cốt lõi giữa Batch và Streaming:**
