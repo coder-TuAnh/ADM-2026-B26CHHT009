@@ -1,0 +1,38 @@
+$ ls -la lake/bronze
+total 8
+drwxr-xr-x@  6 letuanh  staff  192 Dec 27 10:46 .
+drwxr-xr-x@  5 letuanh  staff  160 Dec 27 10:46 ..
+-rw-r--r--@  1 letuanh  staff    8 Dec 27 10:46 ._SUCCESS.crc
+-rw-r--r--@  1 letuanh  staff    0 Dec 27 10:46 _SUCCESS
+drwxr-xr-x@ 14 letuanh  staff  448 Dec 27 10:46 yr=0
+drwxr-xr-x@ 14 letuanh  staff  448 Dec 27 10:46 yr=1
+$ ls -la lake/bronze/yr=0
+total 0
+drwxr-xr-x@ 14 letuanh  staff  448 Dec 27 10:46 .
+drwxr-xr-x@  6 letuanh  staff  192 Dec 27 10:46 ..
+drwxr-xr-x@  6 letuanh  staff  192 Dec 27 10:46 mnth=1
+drwxr-xr-x@  6 letuanh  staff  192 Dec 27 10:46 mnth=10
+drwxr-xr-x@  6 letuanh  staff  192 Dec 27 10:46 mnth=11
+drwxr-xr-x@  6 letuanh  staff  192 Dec 27 10:46 mnth=12
+drwxr-xr-x@  6 letuanh  staff  192 Dec 27 10:46 mnth=2
+drwxr-xr-x@  6 letuanh  staff  192 Dec 27 10:46 mnth=3
+drwxr-xr-x@  6 letuanh  staff  192 Dec 27 10:46 mnth=4
+drwxr-xr-x@  6 letuanh  staff  192 Dec 27 10:46 mnth=5
+drwxr-xr-x@  6 letuanh  staff  192 Dec 27 10:46 mnth=6
+drwxr-xr-x@  6 letuanh  staff  192 Dec 27 10:46 mnth=7
+drwxr-xr-x@  6 letuanh  staff  192 Dec 27 10:46 mnth=8
+drwxr-xr-x@  6 letuanh  staff  192 Dec 27 10:46 mnth=9
+$ find lake/bronze -maxdepth 3 -name '*.parquet' | head -n 10
+lake/bronze/yr=1/mnth=3/part-00001-f3ca35b6-a57c-4037-9270-489a0009dff7.c000.snappy.parquet
+lake/bronze/yr=1/mnth=3/part-00000-f3ca35b6-a57c-4037-9270-489a0009dff7.c000.snappy.parquet
+lake/bronze/yr=1/mnth=4/part-00001-f3ca35b6-a57c-4037-9270-489a0009dff7.c000.snappy.parquet
+lake/bronze/yr=1/mnth=4/part-00000-f3ca35b6-a57c-4037-9270-489a0009dff7.c000.snappy.parquet
+lake/bronze/yr=1/mnth=5/part-00001-f3ca35b6-a57c-4037-9270-489a0009dff7.c000.snappy.parquet
+lake/bronze/yr=1/mnth=5/part-00000-f3ca35b6-a57c-4037-9270-489a0009dff7.c000.snappy.parquet
+lake/bronze/yr=1/mnth=2/part-00001-f3ca35b6-a57c-4037-9270-489a0009dff7.c000.snappy.parquet
+lake/bronze/yr=1/mnth=2/part-00000-f3ca35b6-a57c-4037-9270-489a0009dff7.c000.snappy.parquet
+lake/bronze/yr=1/mnth=12/part-00001-f3ca35b6-a57c-4037-9270-489a0009dff7.c000.snappy.parquet
+lake/bronze/yr=1/mnth=12/part-00000-f3ca35b6-a57c-4037-9270-489a0009dff7.c000.snappy.parquet
+$ du -sh lake/bronze lake/scale_demo
+1.3M	lake/bronze
+5.2M	lake/scale_demo

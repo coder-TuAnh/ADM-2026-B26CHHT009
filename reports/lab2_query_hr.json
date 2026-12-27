@@ -1,0 +1,230 @@
+{
+  "sql": "SELECT hr, COUNT(*) AS n, ROUND(AVG(cnt), 2) AS avg_cnt, ROUND(AVG(casual), 2) AS avg_casual, ROUND(AVG(registered), 2) AS avg_registered, MIN(cnt) AS min_cnt, MAX(cnt) AS max_cnt FROM bike_bronze GROUP BY hr ORDER BY avg_cnt DESC",
+  "max_group": {
+    "hr": 17,
+    "n": 731,
+    "avg_cnt": 250.81,
+    "avg_casual": 66.99,
+    "avg_registered": 183.81,
+    "min_cnt": 133,
+    "max_cnt": 388
+  },
+  "results_desc": [
+    {
+      "hr": 17,
+      "n": 731,
+      "avg_cnt": 250.81,
+      "avg_casual": 66.99,
+      "avg_registered": 183.81,
+      "min_cnt": 133,
+      "max_cnt": 388
+    },
+    {
+      "hr": 18,
+      "n": 731,
+      "avg_cnt": 231.35,
+      "avg_casual": 58.16,
+      "avg_registered": 173.2,
+      "min_cnt": 72,
+      "max_cnt": 370
+    },
+    {
+      "hr": 7,
+      "n": 731,
+      "avg_cnt": 230.27,
+      "avg_casual": 57.85,
+      "avg_registered": 172.41,
+      "min_cnt": 53,
+      "max_cnt": 363
+    },
+    {
+      "hr": 8,
+      "n": 731,
+      "avg_cnt": 229.42,
+      "avg_casual": 57.66,
+      "avg_registered": 171.76,
+      "min_cnt": 70,
+      "max_cnt": 347
+    },
+    {
+      "hr": 10,
+      "n": 731,
+      "avg_cnt": 183.31,
+      "avg_casual": 53.61,
+      "avg_registered": 129.69,
+      "min_cnt": 59,
+      "max_cnt": 322
+    },
+    {
+      "hr": 12,
+      "n": 731,
+      "avg_cnt": 182.9,
+      "avg_casual": 53.6,
+      "avg_registered": 129.31,
+      "min_cnt": 56,
+      "max_cnt": 334
+    },
+    {
+      "hr": 13,
+      "n": 731,
+      "avg_cnt": 182.89,
+      "avg_casual": 53.16,
+      "avg_registered": 129.73,
+      "min_cnt": 63,
+      "max_cnt": 330
+    },
+    {
+      "hr": 14,
+      "n": 731,
+      "avg_cnt": 182.54,
+      "avg_casual": 53.36,
+      "avg_registered": 129.18,
+      "min_cnt": 52,
+      "max_cnt": 318
+    },
+    {
+      "hr": 16,
+      "n": 731,
+      "avg_cnt": 181.7,
+      "avg_casual": 53.26,
+      "avg_registered": 128.44,
+      "min_cnt": 58,
+      "max_cnt": 317
+    },
+    {
+      "hr": 15,
+      "n": 731,
+      "avg_cnt": 181.08,
+      "avg_casual": 52.94,
+      "avg_registered": 128.14,
+      "min_cnt": 41,
+      "max_cnt": 345
+    },
+    {
+      "hr": 11,
+      "n": 731,
+      "avg_cnt": 181.04,
+      "avg_casual": 53.0,
+      "avg_registered": 128.04,
+      "min_cnt": 55,
+      "max_cnt": 331
+    },
+    {
+      "hr": 9,
+      "n": 731,
+      "avg_cnt": 163.17,
+      "avg_casual": 44.41,
+      "avg_registered": 118.76,
+      "min_cnt": 62,
+      "max_cnt": 264
+    },
+    {
+      "hr": 20,
+      "n": 731,
+      "avg_cnt": 162.52,
+      "avg_casual": 44.21,
+      "avg_registered": 118.31,
+      "min_cnt": 61,
+      "max_cnt": 267
+    },
+    {
+      "hr": 19,
+      "n": 731,
+      "avg_cnt": 161.75,
+      "avg_casual": 44.2,
+      "avg_registered": 117.56,
+      "min_cnt": 33,
+      "max_cnt": 257
+    },
+    {
+      "hr": 2,
+      "n": 731,
+      "avg_cnt": 75.01,
+      "avg_casual": 20.71,
+      "avg_registered": 54.29,
+      "min_cnt": 1,
+      "max_cnt": 190
+    },
+    {
+      "hr": 22,
+      "n": 731,
+      "avg_cnt": 74.29,
+      "avg_casual": 20.2,
+      "avg_registered": 54.09,
+      "min_cnt": 1,
+      "max_cnt": 169
+    },
+    {
+      "hr": 0,
+      "n": 731,
+      "avg_cnt": 73.6,
+      "avg_casual": 19.95,
+      "avg_registered": 53.65,
+      "min_cnt": 1,
+      "max_cnt": 176
+    },
+    {
+      "hr": 6,
+      "n": 731,
+      "avg_cnt": 73.24,
+      "avg_casual": 19.87,
+      "avg_registered": 53.37,
+      "min_cnt": 1,
+      "max_cnt": 176
+    },
+    {
+      "hr": 4,
+      "n": 731,
+      "avg_cnt": 72.4,
+      "avg_casual": 19.42,
+      "avg_registered": 52.99,
+      "min_cnt": 1,
+      "max_cnt": 184
+    },
+    {
+      "hr": 21,
+      "n": 731,
+      "avg_cnt": 72.35,
+      "avg_casual": 19.74,
+      "avg_registered": 52.61,
+      "min_cnt": 1,
+      "max_cnt": 185
+    },
+    {
+      "hr": 3,
+      "n": 731,
+      "avg_cnt": 72.29,
+      "avg_casual": 19.76,
+      "avg_registered": 52.53,
+      "min_cnt": 1,
+      "max_cnt": 203
+    },
+    {
+      "hr": 23,
+      "n": 731,
+      "avg_cnt": 72.27,
+      "avg_casual": 19.71,
+      "avg_registered": 52.55,
+      "min_cnt": 1,
+      "max_cnt": 168
+    },
+    {
+      "hr": 5,
+      "n": 731,
+      "avg_cnt": 72.25,
+      "avg_casual": 19.91,
+      "avg_registered": 52.34,
+      "min_cnt": 1,
+      "max_cnt": 175
+    },
+    {
+      "hr": 1,
+      "n": 731,
+      "avg_cnt": 71.76,
+      "avg_casual": 19.41,
+      "avg_registered": 52.36,
+      "min_cnt": 1,
+      "max_cnt": 167
+    }
+  ]
+}

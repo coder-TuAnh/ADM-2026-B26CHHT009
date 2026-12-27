@@ -1,0 +1,75 @@
+{
+  "experiment": "E2 — Scale 1x, 5x, 10x Storage & Query Latency",
+  "query_sql": "SELECT yr, mnth, weathersit,\n       COUNT(*) AS n,\n       ROUND(AVG(cnt), 2) AS avg_cnt,\n       MAX(cnt) AS max_cnt\nFROM scale_tbl\nGROUP BY yr, mnth, weathersit\nORDER BY yr, mnth, weathersit",
+  "repeats_per_scale": 3,
+  "warmup_runs": 1,
+  "warning": "Dữ liệu 5x và 10x được nhân bản bằng crossJoin(range), không phải mẫu quan sát độc lập hoặc benchmark cluster phân tán.",
+  "results": [
+    {
+      "scale": 1,
+      "expected_rows": 17544,
+      "actual_rows": 17544,
+      "parquet_files": 4,
+      "parquet_bytes": 814458,
+      "parquet_mb": 0.7767,
+      "bytes_per_row": 46.424,
+      "rows_scanned": 17544,
+      "output_groups": 72,
+      "runs_sec": [
+        0.1769,
+        0.154,
+        0.1432
+      ],
+      "median_sec": 0.154,
+      "mean_sec": 0.158,
+      "min_sec": 0.1432,
+      "max_sec": 0.1769,
+      "size_ratio_vs_1x": 1.0,
+      "time_ratio_vs_1x": 1.0
+    },
+    {
+      "scale": 5,
+      "expected_rows": 87720,
+      "actual_rows": 87720,
+      "parquet_files": 4,
+      "parquet_bytes": 2986275,
+      "parquet_mb": 2.8479,
+      "bytes_per_row": 34.043,
+      "rows_scanned": 87720,
+      "output_groups": 72,
+      "runs_sec": [
+        0.1888,
+        0.1595,
+        0.1458
+      ],
+      "median_sec": 0.1595,
+      "mean_sec": 0.1647,
+      "min_sec": 0.1458,
+      "max_sec": 0.1888,
+      "size_ratio_vs_1x": 3.67,
+      "time_ratio_vs_1x": 1.04
+    },
+    {
+      "scale": 10,
+      "expected_rows": 175440,
+      "actual_rows": 175440,
+      "parquet_files": 4,
+      "parquet_bytes": 5342888,
+      "parquet_mb": 5.0954,
+      "bytes_per_row": 30.454,
+      "rows_scanned": 175440,
+      "output_groups": 72,
+      "runs_sec": [
+        0.1716,
+        0.1507,
+        0.1418
+      ],
+      "median_sec": 0.1507,
+      "mean_sec": 0.1547,
+      "min_sec": 0.1418,
+      "max_sec": 0.1716,
+      "size_ratio_vs_1x": 6.56,
+      "time_ratio_vs_1x": 0.98
+    }
+  ]
+}

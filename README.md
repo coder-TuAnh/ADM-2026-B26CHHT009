@@ -42,6 +42,8 @@ python3.11 -m venv .venv
 .venv/bin/python scripts/lab2_batch.py
 .venv/bin/python scripts/lab2_query.py
 .venv/bin/python scripts/lab2_stream.py
+.venv/bin/python scripts/lab2_e1_microbatch.py
+.venv/bin/python scripts/lab2_e2_scale.py
 .venv/bin/python scripts/lab3_clean.py
 .venv/bin/python scripts/lab3_validate.py
 .venv/bin/python scripts/lab4_models.py
@@ -65,12 +67,23 @@ python3.11 -m venv .venv
 - `scripts/lab1_explore.py`: Khảo sát `data/raw/hour.csv` (17.544 dòng, 17 cột; thống kê mô tả `temp`, `hum`, `windspeed`, `cnt`).
 - `scripts/lab1_e1_benchmark.py`: So sánh `local[1]` (median `0.2215s`, mean `0.2432s`) vs `local[2]` (median `0.2241s`, mean `0.2277s`), speedup `0.988x` (theo median) trên workload 2.000.000 dòng, 4 partitions.
 - `scripts/lab1_e2_query.py`: Truy vấn nhu cầu thuê theo giờ ngày làm việc (`workingday=1`), cao điểm `18h` (`258.9846`) và `17h` (`258.3931`), kiểm chứng khớp hoàn toàn với Python thuần.
-- `reports/lab2_batch.json`: Bronze bằng số bản ghi CSV; scale_demo = 10 × Bronze.
-- `reports/lab2_stream.json`: 4 JSON files; 120 events được Spark tiếp nhận.
+- `reports/lab2_batch.json` (và bản lưu `reports/lab2/`): `source_rows = bronze_rows = 17.544` (`48` tệp Parquet phân vùng `yr/mnth`, `1,0201 MB`), `scale_demo_rows = 175.440` (`10×`, `5,0954 MB`); đã kiểm chứng `--scale 15` (`263.160` dòng, `7,3238 MB`) tại `reports/lab2/lab2_batch_15x.json`.
+- `scripts/lab2_query.py`: Chứng minh `PartitionFilters` trên `(yr=0, mnth=1)` (`744` dòng) và thực thi 2 truy vấn tự chỉnh sửa (`reports/lab2/lab2_query_hr.json`: cao điểm `hr=17` với `avg_cnt=250.81`; `reports/lab2/lab2_query_weathersit.json`: `weathersit=1` với `avg_cnt=152.37`).
+- `reports/lab2_stream.json`: `4` tệp JSON × `30` sự kiện, `expected_events = received_events = 120`, `4` micro-batch trong `stream/checkpoint/`; đã kiểm chứng `maxFilesPerTrigger=2` với `sleep=2.5s` (4 trigger) và `sleep=0.2s` (3 trigger: `30, 60, 30`).
+- `scripts/lab2_e1_microbatch.py` (E1): So sánh `4×30` vs `6×20` (cùng 120 sự kiện, tốc độ 20 ev/s, trigger `1s`, 3 lần lặp): end-to-end median `7.8380s` vs `7.7167s`; `6×20` tạo `6` tệp nhỏ (`19.400 B`, `+31.8%` so với `14.717 B` của `4×30`).
+- `scripts/lab2_e2_scale.py` (E2): So sánh `1×` (`17.544` dòng, `0.7767 MB`, median `0.1540s`), `5×` (`87.720` dòng, `2.8479 MB`, median `0.1595s`), `10×` (`175.440` dòng, `5.0954 MB`, median `0.1507s`); chỉ là bản sao kiểm thử, không phải mẫu độc lập hoặc cluster thực.
 - `reports/lab3_quality.json`: thống kê lỗi và số bản ghi Silver.
 - `reports/lab4_models.json`: mô hình LR, RF, baseline; RMSE/MAE/R²; tách train/test theo thời gian.
 - `reports/lab4_nn.json`: kết quả MLP CPU.
 - `reports/lab4_temporal.json`: thống kê dữ liệu động theo năm/tháng.
+
+## Đóng góp và phân định mã nguồn
+- **Học viên thực hiện:** Lê Tú Anh (`B26CHHT009`) — Khai phá dữ liệu nâng cao, PTIT 2026.
+- **Mã starter có sẵn:** `scripts/common.py`, `scripts/generate_data.py`, `scripts/lab1_smoke.py` và khung cơ sở của `lab2_batch.py`, `lab2_query.py`, `lab2_stream.py`.
+- **Mã tự viết / mở rộng & AI hỗ trợ:**
+  - Lab 1: `scripts/lab1_explore.py`, `scripts/lab1_e1_benchmark.py`, `scripts/lab1_e2_query.py`.
+  - Lab 2: Tùy chỉnh `scripts/lab2_batch.py` (`--scale`, đo dung lượng Parquet, in schema), `scripts/lab2_query.py` (truy vấn theo `hr` và `weathersit`, xuất JSON và biểu đồ), `scripts/lab2_stream.py` (`--max-files-per-trigger`, log `recentProgress`); viết mới `scripts/lab2_e1_microbatch.py` (E1) và `scripts/lab2_e2_scale.py` (E2).
+  - Trợ lý AI hỗ trợ hoàn thiện mã mở rộng, trực quan hóa biểu đồ và biên tập báo cáo; toàn bộ lệnh, kết quả JSON và PDF được chạy kiểm chứng trực tiếp trên máy cá nhân.
 
 ## Sử dụng trong chấm điểm
 Mã nguồn là ví dụ tham chiếu có thể chạy, **không phải đáp án cho điểm tối đa**. Học viên cần giải thích, thực hiện tối thiểu 2 thay đổi được kiểm chứng, kiểm tra đầu ra, phân tích hạn chế và demo được trên máy mình. Xem 4 tài liệu Lab Guide và tài liệu Kế hoạch - Rubric.

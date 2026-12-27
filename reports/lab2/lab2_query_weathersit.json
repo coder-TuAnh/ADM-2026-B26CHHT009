@@ -1,0 +1,41 @@
+{
+  "sql": "SELECT weathersit, COUNT(*) AS n, ROUND(AVG(cnt), 2) AS avg_cnt, ROUND(AVG(casual), 2) AS avg_casual, ROUND(AVG(registered), 2) AS avg_registered, MIN(cnt) AS min_cnt, MAX(cnt) AS max_cnt FROM bike_bronze GROUP BY weathersit ORDER BY avg_cnt DESC",
+  "max_group": {
+    "weathersit": 1,
+    "n": 11431,
+    "avg_cnt": 152.37,
+    "avg_casual": 41.98,
+    "avg_registered": 110.39,
+    "min_cnt": 1,
+    "max_cnt": 388
+  },
+  "results_desc": [
+    {
+      "weathersit": 1,
+      "n": 11431,
+      "avg_cnt": 152.37,
+      "avg_casual": 41.98,
+      "avg_registered": 110.39,
+      "min_cnt": 1,
+      "max_cnt": 388
+    },
+    {
+      "weathersit": 2,
+      "n": 4680,
+      "avg_cnt": 130.23,
+      "avg_casual": 35.64,
+      "avg_registered": 94.58,
+      "min_cnt": 1,
+      "max_cnt": 338
+    },
+    {
+      "weathersit": 3,
+      "n": 1433,
+      "avg_cnt": 111.08,
+      "avg_casual": 30.79,
+      "avg_registered": 80.29,
+      "min_cnt": 1,
+      "max_cnt": 310
+    }
+  ]
+}

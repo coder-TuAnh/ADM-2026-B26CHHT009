@@ -1,0 +1,207 @@
+{
+  "experiment": "E1 — Micro-batch 4x30 vs 6x20",
+  "equivalence_conditions": {
+    "total_events": 120,
+    "event_rate_per_sec": 20.0,
+    "expected_emit_window_sec": 6.0,
+    "trigger": "processingTime=1 second",
+    "maxFilesPerTrigger": 1,
+    "repeats": 3
+  },
+  "scenarios": {
+    "4x30": {
+      "n_files": 4,
+      "events_per_file": 30,
+      "emit_interval_sec": 1.5,
+      "repeats": 3,
+      "median_emit_sec": 6.023,
+      "median_drain_sec": 1.8147,
+      "median_end_to_end_sec": 7.838,
+      "median_sum_trigger_exec_ms": 2914,
+      "median_mean_trigger_exec_ms": 728.5,
+      "output_parquet_files": 4,
+      "output_parquet_bytes": 14717,
+      "representative_run": {
+        "scenario": "4x30",
+        "run_idx": 1,
+        "n_files": 4,
+        "events_per_file": 30,
+        "emit_interval_sec": 1.5,
+        "received_events": 120,
+        "emit_duration_sec": 6.0234,
+        "post_emit_drain_sec": 1.8147,
+        "end_to_end_sec": 7.838,
+        "non_empty_batches": 4,
+        "sum_trigger_exec_ms": 1554,
+        "mean_trigger_exec_ms": 388.5,
+        "output_parquet_files": 4,
+        "output_parquet_bytes": 14717,
+        "batches": [
+          {
+            "batchId": 0,
+            "numInputRows": 30,
+            "triggerExecutionMs": 796,
+            "addBatchMs": 593,
+            "walCommitMs": 41,
+            "getBatchMs": 23
+          },
+          {
+            "batchId": 1,
+            "numInputRows": 30,
+            "triggerExecutionMs": 264,
+            "addBatchMs": 107,
+            "walCommitMs": 35,
+            "getBatchMs": 5
+          },
+          {
+            "batchId": 2,
+            "numInputRows": 30,
+            "triggerExecutionMs": 246,
+            "addBatchMs": 97,
+            "walCommitMs": 36,
+            "getBatchMs": 5
+          },
+          {
+            "batchId": 3,
+            "numInputRows": 30,
+            "triggerExecutionMs": 248,
+            "addBatchMs": 99,
+            "walCommitMs": 35,
+            "getBatchMs": 5
+          }
+        ]
+      },
+      "all_runs": [
+        {
+          "run_idx": 1,
+          "emit_duration_sec": 6.0234,
+          "post_emit_drain_sec": 1.8147,
+          "end_to_end_sec": 7.838,
+          "non_empty_batches": 4,
+          "sum_trigger_exec_ms": 1554
+        },
+        {
+          "run_idx": 2,
+          "emit_duration_sec": 6.0192,
+          "post_emit_drain_sec": 1.6451,
+          "end_to_end_sec": 7.6643,
+          "non_empty_batches": 4,
+          "sum_trigger_exec_ms": 2914
+        },
+        {
+          "run_idx": 3,
+          "emit_duration_sec": 6.023,
+          "post_emit_drain_sec": 2.1708,
+          "end_to_end_sec": 8.1939,
+          "non_empty_batches": 4,
+          "sum_trigger_exec_ms": 4482
+        }
+      ]
+    },
+    "6x20": {
+      "n_files": 6,
+      "events_per_file": 20,
+      "emit_interval_sec": 1.0,
+      "repeats": 3,
+      "median_emit_sec": 6.0343,
+      "median_drain_sec": 1.6862,
+      "median_end_to_end_sec": 7.7167,
+      "median_sum_trigger_exec_ms": 2023,
+      "median_mean_trigger_exec_ms": 337.17,
+      "output_parquet_files": 6,
+      "output_parquet_bytes": 19400,
+      "representative_run": {
+        "scenario": "6x20",
+        "run_idx": 2,
+        "n_files": 6,
+        "events_per_file": 20,
+        "emit_interval_sec": 1.0,
+        "received_events": 120,
+        "emit_duration_sec": 6.0305,
+        "post_emit_drain_sec": 1.6862,
+        "end_to_end_sec": 7.7167,
+        "non_empty_batches": 6,
+        "sum_trigger_exec_ms": 2023,
+        "mean_trigger_exec_ms": 337.17,
+        "output_parquet_files": 6,
+        "output_parquet_bytes": 19400,
+        "batches": [
+          {
+            "batchId": 0,
+            "numInputRows": 20,
+            "triggerExecutionMs": 810,
+            "addBatchMs": 635,
+            "walCommitMs": 39,
+            "getBatchMs": 24
+          },
+          {
+            "batchId": 1,
+            "numInputRows": 20,
+            "triggerExecutionMs": 244,
+            "addBatchMs": 102,
+            "walCommitMs": 36,
+            "getBatchMs": 5
+          },
+          {
+            "batchId": 2,
+            "numInputRows": 20,
+            "triggerExecutionMs": 243,
+            "addBatchMs": 95,
+            "walCommitMs": 36,
+            "getBatchMs": 5
+          },
+          {
+            "batchId": 3,
+            "numInputRows": 20,
+            "triggerExecutionMs": 252,
+            "addBatchMs": 95,
+            "walCommitMs": 35,
+            "getBatchMs": 5
+          },
+          {
+            "batchId": 4,
+            "numInputRows": 20,
+            "triggerExecutionMs": 236,
+            "addBatchMs": 91,
+            "walCommitMs": 35,
+            "getBatchMs": 4
+          },
+          {
+            "batchId": 5,
+            "numInputRows": 20,
+            "triggerExecutionMs": 238,
+            "addBatchMs": 92,
+            "walCommitMs": 36,
+            "getBatchMs": 4
+          }
+        ]
+      },
+      "all_runs": [
+        {
+          "run_idx": 1,
+          "emit_duration_sec": 6.0343,
+          "post_emit_drain_sec": 2.1488,
+          "end_to_end_sec": 8.1831,
+          "non_empty_batches": 6,
+          "sum_trigger_exec_ms": 3318
+        },
+        {
+          "run_idx": 2,
+          "emit_duration_sec": 6.0305,
+          "post_emit_drain_sec": 1.6862,
+          "end_to_end_sec": 7.7167,
+          "non_empty_batches": 6,
+          "sum_trigger_exec_ms": 2023
+        },
+        {
+          "run_idx": 3,
+          "emit_duration_sec": 6.0381,
+          "post_emit_drain_sec": 1.1499,
+          "end_to_end_sec": 7.188,
+          "non_empty_batches": 6,
+          "sum_trigger_exec_ms": 2010
+        }
+      ]
+    }
+  }
+}

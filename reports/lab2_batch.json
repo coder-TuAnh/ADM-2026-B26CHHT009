@@ -1,0 +1,45 @@
+{
+  "source_rows": 17544,
+  "bronze_rows": 17544,
+  "scale_factor": 10,
+  "scale_demo_rows": 175440,
+  "row_count_match": true,
+  "scale_match": true,
+  "source_columns": [
+    "instant",
+    "dteday",
+    "season",
+    "yr",
+    "mnth",
+    "hr",
+    "holiday",
+    "weekday",
+    "workingday",
+    "weathersit",
+    "temp",
+    "atemp",
+    "hum",
+    "windspeed",
+    "casual",
+    "registered",
+    "cnt",
+    "event_ts"
+  ],
+  "bronze_partitions": [
+    "yr",
+    "mnth"
+  ],
+  "bronze_storage": {
+    "parquet_files": 48,
+    "parquet_bytes": 1069692,
+    "parquet_mb": 1.0201,
+    "total_bytes": 1078544
+  },
+  "scale_demo_storage": {
+    "parquet_files": 4,
+    "parquet_bytes": 5342888,
+    "parquet_mb": 5.0954,
+    "total_bytes": 5384680
+  },
+  "notice": "scale_demo chỉ là bản nhân bản 10x để luyện Spark, không phải dữ liệu thực độc lập"
+}

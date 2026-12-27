@@ -1,0 +1,155 @@
+{
+  "sql": "SELECT yr, mnth, COUNT(*) AS n, ROUND(AVG(cnt), 2) AS avg_cnt FROM bike_bronze GROUP BY yr, mnth ORDER BY yr, mnth",
+  "row_count_groups": 24,
+  "partition_filter_example": {
+    "condition": "yr == 0 AND mnth == 1",
+    "filtered_rows": 744,
+    "explain_plan": "== Physical Plan ==\n*(1) ColumnarToRow\n+- FileScan parquet [instant#0,dteday#1,season#2,hr#3,holiday#4,weekday#5,workingday#6,weathersit#7,temp#8,atemp#9,hum#10,windspeed#11,casual#12,registered#13,cnt#14,event_ts#15,yr#16,mnth#17] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/Users/letuanh/ADM_Labs/lake/bronze], PartitionFilters: [isnotnull(yr#16), isnotnull(mnth#17), (yr#16 = 0), (mnth#17 = 1)], PushedFilters: [], ReadSchema: struct<instant:int,dteday:date,season:int,hr:int,holiday:int,weekday:int,workingday:int,weathersi..."
+  },
+  "results": [
+    {
+      "yr": 0,
+      "mnth": 1,
+      "n": 744,
+      "avg_cnt": 101.86
+    },
+    {
+      "yr": 0,
+      "mnth": 2,
+      "n": 672,
+      "avg_cnt": 109.84
+    },
+    {
+      "yr": 0,
+      "mnth": 3,
+      "n": 744,
+      "avg_cnt": 119.33
+    },
+    {
+      "yr": 0,
+      "mnth": 4,
+      "n": 720,
+      "avg_cnt": 128.28
+    },
+    {
+      "yr": 0,
+      "mnth": 5,
+      "n": 744,
+      "avg_cnt": 138.41
+    },
+    {
+      "yr": 0,
+      "mnth": 6,
+      "n": 720,
+      "avg_cnt": 142.34
+    },
+    {
+      "yr": 0,
+      "mnth": 7,
+      "n": 744,
+      "avg_cnt": 140.54
+    },
+    {
+      "yr": 0,
+      "mnth": 8,
+      "n": 744,
+      "avg_cnt": 131.65
+    },
+    {
+      "yr": 0,
+      "mnth": 9,
+      "n": 720,
+      "avg_cnt": 122.0
+    },
+    {
+      "yr": 0,
+      "mnth": 10,
+      "n": 744,
+      "avg_cnt": 111.97
+    },
+    {
+      "yr": 0,
+      "mnth": 11,
+      "n": 720,
+      "avg_cnt": 102.04
+    },
+    {
+      "yr": 0,
+      "mnth": 12,
+      "n": 744,
+      "avg_cnt": 98.86
+    },
+    {
+      "yr": 1,
+      "mnth": 1,
+      "n": 744,
+      "avg_cnt": 145.08
+    },
+    {
+      "yr": 1,
+      "mnth": 2,
+      "n": 696,
+      "avg_cnt": 152.31
+    },
+    {
+      "yr": 1,
+      "mnth": 3,
+      "n": 744,
+      "avg_cnt": 164.6
+    },
+    {
+      "yr": 1,
+      "mnth": 4,
+      "n": 720,
+      "avg_cnt": 176.16
+    },
+    {
+      "yr": 1,
+      "mnth": 5,
+      "n": 744,
+      "avg_cnt": 183.28
+    },
+    {
+      "yr": 1,
+      "mnth": 6,
+      "n": 720,
+      "avg_cnt": 186.98
+    },
+    {
+      "yr": 1,
+      "mnth": 7,
+      "n": 744,
+      "avg_cnt": 185.84
+    },
+    {
+      "yr": 1,
+      "mnth": 8,
+      "n": 744,
+      "avg_cnt": 177.19
+    },
+    {
+      "yr": 1,
+      "mnth": 9,
+      "n": 720,
+      "avg_cnt": 167.64
+    },
+    {
+      "yr": 1,
+      "mnth": 10,
+      "n": 744,
+      "avg_cnt": 153.9
+    },
+    {
+      "yr": 1,
+      "mnth": 11,
+      "n": 720,
+      "avg_cnt": 147.9
+    },
+    {
+      "yr": 1,
+      "mnth": 12,
+      "n": 744,
+      "avg_cnt": 144.52
+    }
+  ]
+}

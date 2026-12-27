@@ -1,0 +1,18 @@
+=== Date ===
+Sun Dec 27 10:50:20 +07 2026
+=== OS & Hardware ===
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+arm64
+Apple M2
+Logical cores: 8
+RAM bytes: 17179869184
+=== Java & JAVA_HOME ===
+JAVA_HOME=/Users/letuanh/Library/Java/JavaVirtualMachines/corretto-17.0.20.1/Contents/Home
+openjdk version "17.0.20.1" 2026-08-18 LTS
+OpenJDK Runtime Environment Corretto-17.0.20.10.1 (build 17.0.20.1+10-LTS)
+OpenJDK 64-Bit Server VM Corretto-17.0.20.10.1 (build 17.0.20.1+10-LTS, mixed mode, sharing)
+=== Python & Libraries ===
+Python: 3.11.18
+pyspark: 3.5.10 numpy: 1.26.4 pandas: 2.2.3 sklearn: 1.5.2 matplotlib: 3.11.2

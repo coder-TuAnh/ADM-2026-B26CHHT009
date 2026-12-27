@@ -1,0 +1,37 @@
+{
+  "emitted_files": 4,
+  "expected_events": 120,
+  "received_events": 120,
+  "max_files_per_trigger": 2,
+  "producer_sleep_sec": 2.5,
+  "processing_time_trigger": "2 seconds",
+  "non_empty_triggers": 4,
+  "micro_batches": [
+    {
+      "batchId": 0,
+      "numInputRows": 30,
+      "triggerExecutionMs": 1568,
+      "processedRowsPerSecond": 19.12
+    },
+    {
+      "batchId": 1,
+      "numInputRows": 30,
+      "triggerExecutionMs": 275,
+      "processedRowsPerSecond": 109.09
+    },
+    {
+      "batchId": 2,
+      "numInputRows": 30,
+      "triggerExecutionMs": 251,
+      "processedRowsPerSecond": 119.05
+    },
+    {
+      "batchId": 3,
+      "numInputRows": 30,
+      "triggerExecutionMs": 222,
+      "processedRowsPerSecond": 135.14
+    }
+  ],
+  "elapsed_sec": 10.7262,
+  "engine": "Spark Structured Streaming file source"
+}

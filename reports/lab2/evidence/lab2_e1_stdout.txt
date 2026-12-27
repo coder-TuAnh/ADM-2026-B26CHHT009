@@ -1,0 +1,32 @@
+$ .venv/bin/python scripts/lab2_e1_microbatch.py
+{
+  "4x30": {
+    "median_emit_sec": 6.023,
+    "median_end_to_end_sec": 7.838,
+    "median_drain_sec": 1.8147,
+    "median_sum_trigger_exec_ms": 2914,
+    "non_empty_batches": 4,
+    "events_per_batch": [
+      30,
+      30,
+      30,
+      30
+    ]
+  },
+  "6x20": {
+    "median_emit_sec": 6.0343,
+    "median_end_to_end_sec": 7.7167,
+    "median_drain_sec": 1.6862,
+    "median_sum_trigger_exec_ms": 2023,
+    "non_empty_batches": 6,
+    "events_per_batch": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  }
+}
+Saved chart: /Users/letuanh/ADM_Labs/reports/lab2/figures/lab2_e1_microbatch.png

@@ -16,6 +16,7 @@
 - **URL**: https://archive.ics.uci.edu/dataset/275/bike-sharing-dataset
 - **Giấy phép**: CC BY 4.0 (17.379 dòng, 17 cột).
 
-## Lưu ý về dữ liệu nhân bản (Lab 2)
+## Lưu ý về dữ liệu nhân bản & Streaming mô phỏng (Lab 2)
 
-- Thư mục `lake/scale_demo` (sử dụng ở Lab 2) là bản sao nhân bản 10 lần của dữ liệu gốc chỉ nhằm kiểm thử kỹ thuật, không phải 175.440 quan sát độc lập.
+- Thư mục `lake/scale_demo` (mặc định `10× = 175.440` dòng; kiểm thử `15× = 263.160` dòng) và các tập `lake/e2_scale_{1,5,10}x` trong E2 là bản sao nhân bản từ dữ liệu gốc bằng `crossJoin(range)` chỉ nhằm kiểm thử kỹ thuật trên `local[2]`, **không phải các quan sát độc lập** và **không phải Big Data thực tế**.
+- Luồng `stream/inbox/*.json` (`120` sự kiện đầu tiên từ `data/raw/hour.csv`) là cơ chế phát lại tệp cục bộ mô phỏng gần thời gian thực, không phải Kafka broker production.

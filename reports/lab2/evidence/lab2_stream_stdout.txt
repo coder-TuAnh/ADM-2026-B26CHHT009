@@ -1,0 +1,80 @@
+$ .venv/bin/python scripts/lab2_stream.py
+Đã phát batch 1/4: batch_00.json
+Đã phát batch 2/4: batch_01.json
+Đã phát batch 3/4: batch_02.json
+Đã phát batch 4/4: batch_03.json
+=== Tiến trình micro-batch (Spark recentProgress) ===
+  micro-batch #0: numInputRows=30, triggerExecutionMs=1502, rows/s=19.97
+  micro-batch #1: numInputRows=30, triggerExecutionMs=269, rows/s=111.52
+  micro-batch #2: numInputRows=30, triggerExecutionMs=259, rows/s=115.83
+  micro-batch #3: numInputRows=30, triggerExecutionMs=247, rows/s=121.46
+{
+  "emitted_files": 4,
+  "expected_events": 120,
+  "received_events": 120,
+  "max_files_per_trigger": 1,
+  "producer_sleep_sec": 2.5,
+  "processing_time_trigger": "2 seconds",
+  "non_empty_triggers": 4,
+  "micro_batches": [
+    {
+      "batchId": 0,
+      "numInputRows": 30,
+      "triggerExecutionMs": 1502,
+      "processedRowsPerSecond": 19.97
+    },
+    {
+      "batchId": 1,
+      "numInputRows": 30,
+      "triggerExecutionMs": 269,
+      "processedRowsPerSecond": 111.52
+    },
+    {
+      "batchId": 2,
+      "numInputRows": 30,
+      "triggerExecutionMs": 259,
+      "processedRowsPerSecond": 115.83
+    },
+    {
+      "batchId": 3,
+      "numInputRows": 30,
+      "triggerExecutionMs": 247,
+      "processedRowsPerSecond": 121.46
+    }
+  ],
+  "elapsed_sec": 11.4648,
+  "engine": "Spark Structured Streaming file source"
+}
+$ ls -la stream/inbox stream/checkpoint lake/stream_bronze
+lake/stream_bronze:
+total 64
+drwxr-xr-x@ 11 letuanh  staff   352 Dec 27 10:46 .
+drwxr-xr-x@  5 letuanh  staff   160 Dec 27 10:46 ..
+-rw-r--r--@  1 letuanh  staff    40 Dec 27 10:46 .part-00000-7018a652-2604-4741-857e-66fc51252ee6-c000.snappy.parquet.crc
+-rw-r--r--@  1 letuanh  staff    40 Dec 27 10:46 .part-00000-a0a070be-9f6d-40fe-abb1-3f1fcb98ef39-c000.snappy.parquet.crc
+-rw-r--r--@  1 letuanh  staff    40 Dec 27 10:46 .part-00000-a7bb65f6-8039-4845-8cf8-d77a2ec74e90-c000.snappy.parquet.crc
+-rw-r--r--@  1 letuanh  staff    40 Dec 27 10:46 .part-00000-f639a4c3-4d83-4164-8f96-ef392ddb7c59-c000.snappy.parquet.crc
+drwxr-xr-x@ 10 letuanh  staff   320 Dec 27 10:46 _spark_metadata
+-rw-r--r--@  1 letuanh  staff  3639 Dec 27 10:46 part-00000-7018a652-2604-4741-857e-66fc51252ee6-c000.snappy.parquet
+-rw-r--r--@  1 letuanh  staff  3624 Dec 27 10:46 part-00000-a0a070be-9f6d-40fe-abb1-3f1fcb98ef39-c000.snappy.parquet
+-rw-r--r--@  1 letuanh  staff  3730 Dec 27 10:46 part-00000-a7bb65f6-8039-4845-8cf8-d77a2ec74e90-c000.snappy.parquet
+-rw-r--r--@  1 letuanh  staff  3640 Dec 27 10:46 part-00000-f639a4c3-4d83-4164-8f96-ef392ddb7c59-c000.snappy.parquet
+
+stream/checkpoint:
+total 16
+drwxr-xr-x@  7 letuanh  staff  224 Dec 27 10:46 .
+drwxr-xr-x@  4 letuanh  staff  128 Dec 27 10:46 ..
+-rw-r--r--@  1 letuanh  staff   12 Dec 27 10:46 .metadata.crc
+drwxr-xr-x@ 10 letuanh  staff  320 Dec 27 10:46 commits
+-rw-r--r--@  1 letuanh  staff   45 Dec 27 10:46 metadata
+drwxr-xr-x@ 10 letuanh  staff  320 Dec 27 10:46 offsets
+drwxr-xr-x@  3 letuanh  staff   96 Dec 27 10:46 sources
+
+stream/inbox:
+total 56
+drwxr-xr-x@ 6 letuanh  staff   192 Dec 27 10:46 .
+drwxr-xr-x@ 4 letuanh  staff   128 Dec 27 10:46 ..
+-rw-r--r--@ 1 letuanh  staff  4087 Dec 27 10:46 batch_00.json
+-rw-r--r--@ 1 letuanh  staff  4105 Dec 27 10:46 batch_01.json
+-rw-r--r--@ 1 letuanh  staff  4109 Dec 27 10:46 batch_02.json
+-rw-r--r--@ 1 letuanh  staff  4119 Dec 27 10:46 batch_03.json

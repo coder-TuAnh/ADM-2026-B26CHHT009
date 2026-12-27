@@ -1,0 +1,40 @@
+$ .venv/bin/python scripts/lab2_stream.py --max-files-per-trigger 2 --sleep-sec 0.2 --out-json reports/lab2/lab2_stream_maxfiles2_fast.json
+Đã phát batch 1/4: batch_00.json
+Đã phát batch 2/4: batch_01.json
+Đã phát batch 3/4: batch_02.json
+Đã phát batch 4/4: batch_03.json
+=== Tiến trình micro-batch (Spark recentProgress) ===
+  micro-batch #0: numInputRows=30, triggerExecutionMs=1462, rows/s=20.52
+  micro-batch #1: numInputRows=60, triggerExecutionMs=251, rows/s=239.04
+  micro-batch #2: numInputRows=30, triggerExecutionMs=252, rows/s=119.05
+{
+  "emitted_files": 4,
+  "expected_events": 120,
+  "received_events": 120,
+  "max_files_per_trigger": 2,
+  "producer_sleep_sec": 0.2,
+  "processing_time_trigger": "2 seconds",
+  "non_empty_triggers": 3,
+  "micro_batches": [
+    {
+      "batchId": 0,
+      "numInputRows": 30,
+      "triggerExecutionMs": 1462,
+      "processedRowsPerSecond": 20.52
+    },
+    {
+      "batchId": 1,
+      "numInputRows": 60,
+      "triggerExecutionMs": 251,
+      "processedRowsPerSecond": 239.04
+    },
+    {
+      "batchId": 2,
+      "numInputRows": 30,
+      "triggerExecutionMs": 252,
+      "processedRowsPerSecond": 119.05
+    }
+  ],
+  "elapsed_sec": 5.325,
+  "engine": "Spark Structured Streaming file source"
+}
